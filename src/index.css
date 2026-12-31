@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+    background-color: #f7f6f2;
+    color: #17191c;
+    scroll-behavior: smooth;
+  }
+
+  button:focus-visible,
+  textarea:focus-visible,
+  input:focus-visible,
+  select:focus-visible {
+    outline: 2px solid #17191c;
+    outline-offset: 2px;
+  }
+}
+
+/* Subtle paper grain border treatment for quoted original request */
+.editorial-quote {
+  background-image: linear-gradient(to bottom, #ffffff, #fcfbf9);
+}
+
+/* Interactive highlight marks in the verbatim request pane */
+.hl-mark {
+  cursor: pointer;
+  border-radius: 3px;
+  padding: 1px 2px;
+  transition: background-color 140ms ease, box-shadow 140ms ease;
+}
+
+.hl-confirmed {
+  background-color: #e2f3eb;
+  color: #0b4f37;
+  border-bottom: 2px solid #5eb792;
+}
+
+.hl-confirmed:hover,
+.hl-confirmed.hl-active {
+  background-color: #c5e9d9;
+  box-shadow: 0 0 0 2px rgba(21, 122, 87, 0.25);
+}
+
+.hl-unclear {
+  background-color: #fef0d3;
+  color: #704103;
+  border-bottom: 2px wavy #d99126;
+}
+
+.hl-unclear:hover,
+.hl-unclear.hl-active {
+  background-color: #fde1a7;
+  box-shadow: 0 0 0 2px rgba(194, 120, 13, 0.28);
+}
+
+@keyframes pulseRing {
+  0% {
+    box-shadow: 0 0 0 0 rgba(23, 25, 28, 0.22);
+  }
+  70% {
+    box-shadow: 0 0 0 6px rgba(23, 25, 28, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(23, 25, 28, 0);
+  }
+}
+
+.finding-pulse {
+  animation: pulseRing 900ms ease-out;
+}
